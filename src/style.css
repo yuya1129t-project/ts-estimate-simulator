@@ -1,0 +1,150 @@
+:root {
+  --bg: #f4f6f9;
+  --panel: #ffffff;
+  --text: #1f2933;
+  --muted: #6b7785;
+  --line: #dde3ea;
+  --primary: #1f6feb;
+  --primary-soft: #e8f0fe;
+  --error: #d1352b;
+  --error-soft: #fdecea;
+  --ok: #1a7f4b;
+  --radius: 10px;
+  font-family: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic', system-ui, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1 { font-size: 1.35rem; margin: 0 0 1.25rem; }
+h2 { font-size: 1.05rem; margin: 0; }
+
+.inner { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+.demo-band { position: sticky; top: 0; z-index: 100; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px;
+  padding: 8px 16px; background: #f5b400; color: #13233a; font-size: 0.82rem; text-align: center; line-height: 1.5; }
+.demo-band strong { font-weight: 700; }
+.site-header { background: #13233a; color: #fff; }
+.site-header .inner { display: flex; align-items: center; gap: 12px; height: 56px; }
+.brand { font-weight: 700; letter-spacing: 0.02em; }
+.badge { font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #f5b400; color: #13233a; }
+
+main.inner { padding-top: 28px; padding-bottom: 48px; }
+
+/* 進捗 */
+.progress { margin-bottom: 24px; }
+.progress-bar { height: 6px; background: var(--line); border-radius: 999px; overflow: hidden; margin: 0 14px; position: relative; top: 15px; }
+.progress-fill { height: 100%; background: var(--primary); transition: width 0.3s; }
+.progress ol { list-style: none; display: flex; justify-content: space-between; margin: 0; padding: 0; position: relative; }
+.progress li { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--muted); }
+.progress .num { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 2px solid var(--line); font-weight: 700; }
+.progress li.current { color: var(--primary); font-weight: 700; }
+.progress li.current .num { border-color: var(--primary); background: var(--primary); color: #fff; }
+.progress li.done .num { border-color: var(--primary); color: var(--primary); }
+
+.mini-total { display: none; }
+
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 24px; align-items: start; }
+.layout.single { grid-template-columns: minmax(0, 760px); justify-content: center; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
+
+/* 見積もり */
+.summary { position: sticky; top: 56px; }
+.summary h2 { margin-bottom: 12px; }
+.lines { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+.lines th, .lines td { padding: 6px 0; border-bottom: 1px dashed var(--line); vertical-align: top; }
+.lines th { text-align: left; font-weight: 400; padding-right: 8px; }
+.lines td { text-align: right; white-space: nowrap; }
+.lines td.muted { text-align: left; white-space: normal; }
+.totals { margin: 12px 0 0; }
+.totals div { display: flex; justify-content: space-between; padding: 3px 0; font-size: 0.9rem; }
+.totals dt, .totals dd { margin: 0; }
+.totals .grand { margin-top: 8px; padding-top: 10px; border-top: 2px solid var(--text); font-weight: 700; }
+.totals .grand dd { font-size: 1.5rem; color: var(--primary); }
+.totals .monthly { color: var(--muted); }
+.note { font-size: 0.75rem; color: var(--muted); margin: 12px 0 0; }
+.muted { color: var(--muted); }
+
+/* フォーム */
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.field { margin-bottom: 24px; }
+.field > label, legend { display: block; font-weight: 700; margin-bottom: 8px; font-size: 0.95rem; }
+.req, .opt { font-size: 0.7rem; padding: 1px 6px; border-radius: 4px; margin-left: 6px; vertical-align: 2px; font-weight: 700; }
+.req { background: var(--error); color: #fff; }
+.opt { background: var(--line); color: var(--muted); }
+
+input[type='text'], input[type='email'], input[type='tel'], input[type='number'], textarea {
+  width: 100%; font: inherit; padding: 10px 12px; border: 1px solid #c5ced8; border-radius: 8px; background: #fff;
+}
+input:focus, textarea:focus { outline: 2px solid var(--primary-soft); border-color: var(--primary); }
+input[type='number'] { width: 110px; }
+input.zip { width: 180px; }
+.inline { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+.is-invalid input, .is-invalid textarea { border-color: var(--error); background: var(--error-soft); }
+.is-invalid .cards .card { border-color: #f0b4ae; }
+.error { color: var(--error); font-size: 0.85rem; margin: 6px 0 0; font-weight: 700; }
+.error::before { content: '⚠ '; }
+
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.card { position: relative; border: 2px solid var(--line); border-radius: 8px; padding: 12px 14px; cursor: pointer; display: flex; flex-direction: column; gap: 2px; }
+.card input { position: absolute; opacity: 0; }
+.card.selected { border-color: var(--primary); background: var(--primary-soft); }
+.card-title { font-weight: 700; }
+.card-sub { font-size: 0.78rem; color: var(--muted); }
+
+.checks { display: grid; gap: 8px; }
+.check { display: flex; align-items: center; gap: 10px; border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; cursor: pointer; }
+.check.selected { border-color: var(--primary); background: var(--primary-soft); }
+.check input { width: 18px; height: 18px; accent-color: var(--primary); }
+.check .price { margin-left: auto; white-space: nowrap; font-weight: 700; color: var(--muted); }
+.check.selected .price { color: var(--primary); }
+
+.postal-status { font-size: 0.85rem; margin: 6px 0 0; }
+.postal-status.ok { color: var(--ok); }
+.postal-status.error { color: var(--error); }
+.postal-status.loading { color: var(--muted); }
+
+/* ボタン */
+button { font: inherit; cursor: pointer; }
+.nav { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; padding-top: 20px; border-top: 1px solid var(--line); }
+.btn-next { background: var(--primary); color: #fff; border: 0; border-radius: 8px; padding: 12px 32px; font-weight: 700; }
+.btn-back { background: none; border: 1px solid #c5ced8; border-radius: 8px; padding: 11px 24px; color: var(--text); }
+.btn-sub { background: #fff; border: 1px solid var(--primary); color: var(--primary); border-radius: 8px; padding: 9px 16px; font-weight: 700; }
+.btn-sub:disabled { opacity: 0.5; }
+.link { background: none; border: 0; color: var(--primary); text-decoration: underline; font-size: 0.85rem; }
+
+/* 確認 */
+.lead { color: var(--muted); margin-top: -8px; }
+.confirm { border: 1px solid var(--line); border-radius: 8px; margin-bottom: 16px; overflow: hidden; }
+.confirm-head { display: flex; justify-content: space-between; align-items: center; background: #f7f9fb; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+.confirm table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.confirm th, .confirm td { padding: 10px 16px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.confirm tr:last-child th, .confirm tr:last-child td { border-bottom: 0; }
+.confirm th { width: 32%; font-weight: 400; color: var(--muted); }
+.total-box p { margin: 0; padding: 4px 16px 12px; }
+.total-box .big { font-size: 1.8rem; font-weight: 700; color: var(--primary); padding-top: 14px; }
+.total-box small { font-size: 0.85rem; color: var(--muted); }
+
+/* 完了 */
+.complete { text-align: center; padding: 24px 0; }
+.complete-icon { width: 64px; height: 64px; margin: 0 auto 16px; border-radius: 50%; background: var(--ok); color: #fff; font-size: 2rem; display: grid; place-items: center; }
+
+@media (max-width: 767px) {
+  .inner { padding: 0 16px; }
+  .site-header .inner { height: 50px; }
+  .brand { font-size: 0.92rem; }
+  main.inner { padding-top: 18px; }
+  .layout { grid-template-columns: 1fr; gap: 16px; }
+  .layout.single { grid-template-columns: 1fr; }
+  .panel { padding: 20px 16px; }
+  .summary { position: static; }
+  .cards { grid-template-columns: 1fr; }
+  .progress li .label { font-size: 0.7rem; }
+  .mini-total { display: flex; justify-content: space-between; align-items: baseline; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 16px; margin-bottom: 12px; font-size: 0.85rem; }
+  .mini-total strong { font-size: 1.2rem; color: var(--primary); }
+  .btn-next { padding: 12px 24px; }
+  .confirm th { width: 36%; }
+}

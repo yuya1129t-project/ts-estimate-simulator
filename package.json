@@ -1,0 +1,21 @@
+{
+  "name": "ts-estimate-simulator",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Web制作見積もりシミュレーション（デモ・ダミー料金）",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "shots": "node scripts/shots.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.2",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6",
+    "vitest": "^3.2.7"
+  }
+}
